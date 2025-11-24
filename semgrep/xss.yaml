@@ -1,0 +1,19 @@
+rules:
+  - id: php-xss-echo-raw
+    patterns:
+      - pattern: echo $PAYLOAD;
+    message: "Possible XSS: echoing user-controlled input without escaping or sanitization."
+    languages: [php]
+    severity: WARNING
+    metadata:
+      category: security
+      cwe: "CWE-79"
+      author: "MOHAMED ATEF ESMAIL"
+    patterns:
+      - pattern-either:
+          - pattern: echo $_GET[$_];
+          - pattern: echo $_POST[$_];
+          - pattern: echo $_REQUEST[$_];
+          - pattern: echo $_COOKIE[$_];
+      - pattern-not: |
+          echo htmlspecialchars($_GET['x'], ENT_QUOTES);

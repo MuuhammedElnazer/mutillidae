@@ -1,0 +1,40 @@
+Demo Video Script (4-6 minutes)
+Student: MOHAMED ATEF ESMAIL
+ID: 2305032
+
+1) Introduction (20s)
+- "Hello, I'm Mohamed Atef Esmail, ID 2305032. This demo shows SQL Injection and XSS detection using custom Semgrep rules on Mutillidae II."
+
+2) Show environment (20s)
+- Show terminal with Docker Compose running, browser opened at http://localhost showing Mutillidae.
+
+3) Reproduce SQL Injection (60s)
+- Open login page.
+- Show vulnerable code file (`includes/process-login.php`) in VS Code.
+- Explain the line where query concatenates `$_POST['username']`/`$_POST['password']`.
+- In browser, use payload: `' OR '1'='1` to bypass login and show you can access an account.
+
+4) Run Semgrep for SQLi (40s)
+- Run: `semgrep --config semgrep/sql-injection.yaml mutillidae/`
+- Show the rule firing and file/path in terminal output.
+
+5) Reproduce XSS (60s)
+- Open feedback or comment page.
+- Submit: `<script>alert('xss')</script>` in feedback field.
+- Show the alert in browser to confirm stored/reflected XSS.
+- Show vulnerable code (`includes/process-feedback.php`) echoing `$_POST['feedback']`.
+
+6) Run Semgrep for XSS (40s)
+- Run: `semgrep --config semgrep/xss.yaml mutillidae/`
+- Show the rule firing.
+
+7) Explain Rules & Tests (40s)
+- Open `semgrep/sql-injection.yaml` and `semgrep/xss.yaml` briefly, explain pattern and mitigation.
+- Show tests in `tests/` and run semgrep on tests folder.
+
+8) Conclusion (20s)
+- Summarize findings and recommended mitigations: prepared statements, escaping, input validation.
+- "Thank you."
+
+Tips:
+- Keep the demo clear and focused: show code, reproduce, run semgrep, explain.

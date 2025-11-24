@@ -1,0 +1,17 @@
+rules:
+  - id: php-sqli-mysqli-query-concat
+    patterns:
+      - pattern: mysqli_query($CONN, $QUERY)
+      - pattern-inside: $QUERY = $SQL;
+    message: "Possible SQL Injection: raw user input may be concatenated into SQL query passed to mysqli_query(). Use prepared statements."
+    languages: [php]
+    severity: ERROR
+    metadata:
+      category: security
+      cwe: "CWE-89"
+      author: "MOHAMED ATEF ESMAIL"
+    patterns:
+      - pattern: |
+          $sql = "...".$X
+      - pattern-not: |
+          $stmt = $conn->prepare(...)
